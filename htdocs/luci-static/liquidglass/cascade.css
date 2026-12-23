@@ -743,3 +743,34 @@ header .dropdown-menu li > a {
   header .brand { margin-left: 0 !important; padding-left: 0 !important; }
 }
 #topmenu, header .nav { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; }
+#modal_overlay > .modal.spinning,
+#modal_overlay > .modal .spinning,
+.modal.spinning,
+.alert-message.spinning,
+.alert-message .spinning,
+.cbi-section.spinning,
+.spinning,
+p.spinning,
+div.spinning,
+span.spinning {
+  position: relative !important;
+  padding-left: 56px !important;
+  min-height: 36px !important;
+  line-height: 1.5 !important;
+}
+
+#modal_overlay > .modal.spinning::before,
+#modal_overlay > .modal .spinning::before,
+.modal.spinning::before,
+.alert-message.spinning::before,
+.alert-message .spinning::before,
+.spinning::before {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  margin-top: -12px !important;
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+}
