@@ -67,59 +67,59 @@
 }
 
 /* ==========================================================================
-   Dark Mode — Midnight Blue to Royal Blue Gradient
+   Dark Mode — iOS 27 Pure Black Liquid Glass
    ========================================================================== */
 :root[data-lg-dark="true"] {
   color-scheme: dark;
-  --lg-bg: #020308;
-  --lg-bg-gradient: linear-gradient(155deg, #020308 0%, #060b1c 36%, #0f1d48 72%, #1d3580 100%);
-  --lg-card-gradient: linear-gradient(145deg, rgba(22, 34, 76, 0.72) 0%, rgba(12, 20, 48, 0.64) 55%, rgba(30, 48, 108, 0.58) 100%);
-  --lg-glow-1: rgba(37, 65, 168, 0.46);
-  --lg-glow-2: rgba(59, 99, 216, 0.24);
+  --lg-bg: #000000;
+  --lg-bg-gradient: #000000;
+  --lg-card-gradient: linear-gradient(145deg, rgba(36, 36, 38, 0.78) 0%, rgba(20, 20, 22, 0.72) 55%, rgba(28, 28, 30, 0.76) 100%);
+  --lg-glow-1: rgba(255, 255, 255, 0);
+  --lg-glow-2: rgba(255, 255, 255, 0);
 
-  --lg-pill-track: rgba(24, 38, 86, 0.46);
+  --lg-pill-track: rgba(28, 28, 30, 0.72);
   --lg-pill-active-bg: #000000;
   --lg-pill-active-text: #ffffff;
-  --lg-pill-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  --lg-pill-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
 
-  --lg-glass: rgba(20, 32, 72, 0.38);
-  --lg-glass-strong: rgba(28, 44, 96, 0.56);
-  --lg-menu-bg: rgba(14, 22, 52, 0.70);
-  --lg-header-bg: rgba(14, 22, 52, 0.92);
-  --lg-glass-subtle: rgba(255, 255, 255, 0.05);
-  --lg-glass-hover: rgba(130, 168, 255, 0.12);
-  --lg-glass-border: rgba(130, 168, 255, 0.34);
-  --lg-glass-border-outer: rgba(130, 168, 255, 0.18);
-  --lg-specular-top: rgba(188, 212, 255, 0.28);
-  --lg-specular-bottom: rgba(88, 130, 238, 0.18);
+  --lg-glass: rgba(28, 28, 30, 0.58);
+  --lg-glass-strong: rgba(40, 40, 42, 0.76);
+  --lg-menu-bg: rgba(32, 32, 34, 0.70);
+  --lg-header-bg: rgba(24, 24, 26, 0.85);
+  --lg-glass-subtle: rgba(255, 255, 255, 0.06);
+  --lg-glass-hover: rgba(255, 255, 255, 0.10);
+  --lg-glass-border: rgba(255, 255, 255, 0.15);
+  --lg-glass-border-outer: rgba(255, 255, 255, 0.12);
+  --lg-specular-top: rgba(255, 255, 255, 0.22);
+  --lg-specular-bottom: rgba(255, 255, 255, 0.06);
 
-  --lg-text: #f0f4ff;
-  --lg-text-secondary: #c9d6f5;
-  --lg-text-muted: #8ea1cc;
-  --lg-primary: #6b95ff;
-  --lg-primary-hover: #96b4ff;
-  --lg-on-primary: #040818;
-  --lg-danger: #f28b82;
-  --lg-danger-bg: rgba(242, 139, 130, 0.18);
-  --lg-spark-gradient: linear-gradient(135deg, #2541a8 0%, #3b63d8 52%, #82a8ff 100%);
+  --lg-text: #ffffff;
+  --lg-text-secondary: rgba(235, 235, 245, 0.62);
+  --lg-text-muted: rgba(235, 235, 245, 0.48);
+  --lg-primary: #0A84FF;
+  --lg-primary-hover: #409CFF;
+  --lg-on-primary: #ffffff;
+  --lg-danger: #ff453a;
+  --lg-danger-bg: rgba(255, 69, 58, 0.18);
+  --lg-spark-gradient: linear-gradient(135deg, #0A84FF 0%, #409CFF 100%);
 
-  --lg-shadow-outer: 0 10px 28px rgba(2, 4, 14, 0.42);
+  --lg-shadow-outer: 0 10px 28px rgba(0, 0, 0, 0.62);
   --lg-shadow-glass:
     inset 0 1px 1px var(--lg-specular-top),
     inset 0 -1px 1px var(--lg-specular-bottom),
-    0 8px 26px rgba(0, 0, 0, 0.44);
+    0 8px 26px rgba(0, 0, 0, 0.56);
   --lg-shadow-float:
     inset 0 1px 1px var(--lg-specular-top),
     inset 0 -1px 1px var(--lg-specular-bottom),
-    0 14px 40px rgba(0, 0, 0, 0.60);
+    0 14px 40px rgba(0, 0, 0, 0.72);
 
-  --background-color-high: rgba(24, 38, 86, 0.50);
-  --background-color-medium: #020308;
-  --background-color-low: rgba(255, 255, 255, 0.05);
-  --text-color-high: #f0f4ff;
-  --text-color-medium: #c9d6f5;
-  --border-color-medium: rgba(130, 168, 255, 0.18);
-  --primary-color-high: #6b95ff;
+  --background-color-high: rgba(36, 36, 38, 0.72);
+  --background-color-medium: #000000;
+  --background-color-low: rgba(255, 255, 255, 0.06);
+  --text-color-high: #ffffff;
+  --text-color-medium: rgba(235, 235, 245, 0.62);
+  --border-color-medium: rgba(255, 255, 255, 0.12);
+  --primary-color-high: #0A84FF;
 }
 
 /* Per-Menu Harmonic Ambient Glow */
@@ -129,11 +129,11 @@
 :root[data-lg-section="network"]  { --lg-glow-1: rgba(124, 148, 255, 0.48); --lg-glow-2: rgba(166, 192, 255, 0.28); }
 :root[data-lg-section="vpn"]      { --lg-glow-1: rgba(192, 148, 255, 0.46); --lg-glow-2: rgba(232, 188, 255, 0.26); }
 
-:root[data-lg-dark="true"][data-lg-section="status"]   { --lg-glow-1: rgba(37, 65, 168, 0.46); --lg-glow-2: rgba(59, 99, 216, 0.24); }
-:root[data-lg-dark="true"][data-lg-section="system"]   { --lg-glow-1: rgba(45, 76, 192, 0.46); --lg-glow-2: rgba(72, 114, 228, 0.24); }
-:root[data-lg-dark="true"][data-lg-section="services"] { --lg-glow-1: rgba(32, 86, 196, 0.44); --lg-glow-2: rgba(56, 128, 224, 0.22); }
-:root[data-lg-dark="true"][data-lg-section="network"]  { --lg-glow-1: rgba(38, 72, 184, 0.46); --lg-glow-2: rgba(62, 108, 222, 0.24); }
-:root[data-lg-dark="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(52, 82, 204, 0.46); --lg-glow-2: rgba(88, 124, 232, 0.22); }
+:root[data-lg-dark="true"][data-lg-section="status"]   { --lg-glow-1: rgba(255, 255, 255, 0); --lg-glow-2: rgba(255, 255, 255, 0); }
+:root[data-lg-dark="true"][data-lg-section="system"]   { --lg-glow-1: rgba(255, 255, 255, 0); --lg-glow-2: rgba(255, 255, 255, 0); }
+:root[data-lg-dark="true"][data-lg-section="services"] { --lg-glow-1: rgba(255, 255, 255, 0); --lg-glow-2: rgba(255, 255, 255, 0); }
+:root[data-lg-dark="true"][data-lg-section="network"]  { --lg-glow-1: rgba(255, 255, 255, 0); --lg-glow-2: rgba(255, 255, 255, 0); }
+:root[data-lg-dark="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(255, 255, 255, 0); --lg-glow-2: rgba(255, 255, 255, 0); }
 
 /* Base & Fixed Gradient Backdrop */
 html, body {
@@ -156,6 +156,9 @@ body::before {
   background:
     radial-gradient(88% 62% at 78% 88%, var(--lg-glow-1) 0%, var(--lg-glow-2) 48%, transparent 80%),
     var(--lg-bg-gradient);
+}
+:root[data-lg-dark="true"] body::before {
+  opacity: 0;
 }
 body { padding-top: 0 !important; }
 a { color: var(--lg-primary); text-decoration: none; }
@@ -276,7 +279,9 @@ header .nav > li > .dropdown-menu {
   top: calc(100% + 7px) !important;
   left: 0 !important;
   z-index: 1050 !important;
-  min-width: 154px !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 90vw !important;
   padding: 4px !important;
   margin: 0 !important;
   background: var(--lg-menu-bg) !important;
@@ -307,14 +312,15 @@ header .nav > li.open > .dropdown-menu {
   pointer-events: auto !important;
   transform: translateY(0) scale(1) !important;
 }
-header .dropdown-menu li > a {
+header .dropdown-menu li > a,
+header .nav > li > .dropdown-menu > li > a {
   display: block;
   color: var(--lg-text) !important;
   font-size: 12.5px !important;
-  padding: 6px 11px !important;
+  padding: 7px 14px !important;
   border-radius: 9999px !important;
   text-shadow: none !important;
-  white-space: nowrap;
+  white-space: nowrap !important;
   transition: background-color 0.13s ease, color 0.13s ease;
 }
 header .dropdown-menu li > a:hover,
@@ -468,6 +474,11 @@ input:focus, select:focus {
   box-shadow: 0 0 0 2px rgba(130, 168, 255, 0.28) !important;
   outline: none !important;
 }
+:root[data-lg-dark="true"] input:focus,
+:root[data-lg-dark="true"] select:focus {
+  border-color: #0A84FF !important;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35) !important;
+}
 textarea.cbi-input-textarea {
   background-color: var(--lg-glass-subtle);
   color: var(--lg-text);
@@ -481,6 +492,10 @@ textarea.cbi-input-textarea:focus {
   border-color: var(--lg-primary);
   box-shadow: 0 0 0 2px rgba(130, 168, 255, 0.28);
   outline: none;
+}
+:root[data-lg-dark="true"] textarea.cbi-input-textarea:focus {
+  border-color: #0A84FF;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35);
 }
 .cbi-page-actions {
   display: flex;
@@ -498,6 +513,7 @@ textarea.cbi-input-textarea:focus {
 .ifacebox { background: var(--lg-glass-subtle) !important; border: 1px solid var(--lg-glass-border) !important; border-radius: 14px !important; overflow: hidden; }
 .ifacebox .ifacebox-head { background: var(--lg-pill-track) !important; color: var(--lg-text) !important; padding: 5px 10px !important; font-size: 12.5px; font-weight: 600; text-shadow: none !important; }
 #modal_overlay { background: rgba(2, 4, 14, 0.58) !important; backdrop-filter: blur(10px); }
+:root[data-lg-dark="true"] #modal_overlay { background: rgba(0, 0, 0, 0.68) !important; }
 #modal_overlay > .modal { background: var(--lg-card-gradient) !important; backdrop-filter: var(--lg-blur-strong); border: 1px solid var(--lg-glass-border) !important; border-radius: 22px !important; box-shadow: var(--lg-shadow-float) !important; padding: 18px !important; }
 
 /* Completely fix spinner icon overlapping text */
@@ -581,7 +597,9 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; 
     top: 100% !important;
     left: 0 !important;
     right: auto !important;
-    min-width: 148px !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: 90vw !important;
     margin-top: 4px !important;
   }
   header .nav > li:last-child > .dropdown-menu,
@@ -608,10 +626,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; 
   .lg-mode-btn span {
     display: none !important;
   }
-  #maincontent.container { padding: 4px 8px 24px !important; }
-  .cbi-section { padding: 10px 12px !important; border-radius: 16px !important; }
-  .table { display: block; overflow-x: auto; }
-}
+  #maincontent.container { padding: 4px 8px 24px !important; }  .cbi-section { padding: 10px 12px !important; border-radius: 16px !important; }  .table { display: block; overflow-x: auto; }}
 
 /* ==========================================================================
    Enhanced Apple Liquid Glass: Buttons, Menus, Dropdown Animation & Jelly Pill
@@ -627,14 +642,14 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; 
   --lg-menu-track-border: rgba(255, 255, 255, 0.84);
 }
 :root[data-lg-dark="true"] {
-  --lg-btn-glass-bg: rgba(28, 42, 92, 0.42);
-  --lg-btn-glass-bg-hover: rgba(42, 60, 122, 0.58);
-  --lg-btn-glass-border: rgba(186, 206, 255, 0.24);
-  --lg-btn-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.26);
-  --lg-btn-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.20);
-  --lg-btn-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
-  --lg-menu-track-bg: rgba(20, 32, 74, 0.48);
-  --lg-menu-track-border: rgba(186, 206, 255, 0.22);
+  --lg-btn-glass-bg: rgba(36, 36, 38, 0.64);
+  --lg-btn-glass-bg-hover: rgba(54, 54, 58, 0.78);
+  --lg-btn-glass-border: rgba(255, 255, 255, 0.15);
+  --lg-btn-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --lg-btn-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --lg-btn-shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.36);
+  --lg-menu-track-bg: rgba(28, 28, 30, 0.68);
+  --lg-menu-track-border: rgba(255, 255, 255, 0.15);
 }
 
 /* 1. Unified Apple Liquid Glass Buttons */
@@ -706,6 +721,9 @@ header .nav {
 /* 2. Floating Dropdown Top-Down Elastic Pop Animation */
 header .nav > li > .dropdown-menu {
   display: block !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: 90vw !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
