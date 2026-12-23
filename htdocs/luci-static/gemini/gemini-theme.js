@@ -1,0 +1,69 @@
+(function () {
+  "use strict";
+  var STORAGE_KEY = "luci-theme-gemini-mode";
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function getSavedMode() {
+    try {
+      var val = localStorage.getItem(STORAGE_KEY);
+      if (val === "light" || val === "dark" || val === "auto") return val;
+    } catch (e) {}
+    return "auto";
+  }
+  function saveMode(mode) {
+    try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+  }
+  function resolveDark(mode) {
+    if (mode === "dark") return true;
+    if (mode === "light") return false;
+    return mq ? mq.matches : false;
+  }
+  function applyTheme(mode) {
+    var isDark = resolveDark(mode);
+    document.documentElement.setAttribute("data-darkmode", isDark ? "true" : "false");
+    document.documentElement.setAttribute("data-gemini-mode", mode);
+    updateButton(mode, isDark);
+  }
+  var ICONS = {
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 7a5 5 0 0 1 0 10"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+  var LABELS = { auto: "自动", light: "浅色", dark: "深色" };
+  var SPARK_SVG = '<svg class="gm-spark-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="gmSparkGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="52%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#D96570"/></linearGradient></defs><path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="url(#gmSparkGrad)"/></svg>';
+  var modeBtn = null;
+  function updateButton(mode, isDark) {
+    if (!modeBtn) return;
+    modeBtn.innerHTML = ICONS[mode] + "<span>" + LABELS[mode] + "</span>";
+    modeBtn.title = "主题模式：" + LABELS[mode] + (mode === "auto" ? (isDark ? "（当前深色）" : "（当前浅色）") : "") + "，点击切换";
+  }
+  function injectHeaderElements() {
+    var brand = document.querySelector("header .brand");
+    if (brand && !brand.querySelector(".gm-spark-icon")) {
+      brand.insertAdjacentHTML("afterbegin", SPARK_SVG);
+    }
+    var target = document.getElementById("indicators") || document.querySelector("header");
+    if (target && !document.getElementById("gm-mode-toggle")) {
+      modeBtn = document.createElement("button");
+      modeBtn.id = "gm-mode-toggle";
+      modeBtn.type = "button";
+      modeBtn.className = "gm-mode-btn";
+      modeBtn.addEventListener("click", function () {
+        var current = getSavedMode();
+        var next = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
+        saveMode(next);
+        applyTheme(next);
+      });
+      target.appendChild(modeBtn);
+      var m = getSavedMode();
+      updateButton(m, resolveDark(m));
+    }
+  }
+  if (mq) {
+    var onChange = function () { if (getSavedMode() === "auto") applyTheme("auto"); };
+    if (typeof mq.addEventListener === "function") mq.addEventListener("change", onChange);
+    else if (typeof mq.addListener === "function") mq.addListener(onChange);
+  }
+  applyTheme(getSavedMode());
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectHeaderElements);
+  else injectHeaderElements();
+})();
