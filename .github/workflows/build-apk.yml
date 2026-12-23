@@ -1,9 +1,6 @@
 name: Build OpenWrt 25.12 APK
 
 on:
-  push:
-    branches: [ main, master ]
-    tags: [ 'v*' ]
   workflow_dispatch:
     inputs:
       openwrt_version:
