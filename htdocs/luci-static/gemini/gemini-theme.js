@@ -63,7 +63,7 @@
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
   var LABELS = { auto: "自动", light: "浅色", dark: "深色" };
-  var SPARK_SVG = '<svg class="gm-spark-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="gmSpark4" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="45%" stop-color="#9B72CB"/><stop offset="78%" stop-color="#EA4335"/><stop offset="100%" stop-color="#FBBC04"/></linearGradient></defs><path d="M14 2C14.8 9.2 18.8 13.2 26 14C18.8 14.8 14.8 18.8 14 26C13.2 18.8 9.2 14.8 2 14C9.2 13.2 13.2 9.2 14 2Z" fill="url(#gmSpark4)"/></svg>';
+  var SPARK_SVG = '<svg class="gm-spark-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="gmOwrtRing" x1="14" y1="24" x2="50" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4285F4"/><stop offset="52%" stop-color="#818CF8"/><stop offset="100%" stop-color="#C084FC"/></linearGradient></defs><path d="M 46.5 23.5 A 18.5 18.5 0 1 1 17.5 23.5" stroke="url(#gmOwrtRing)" stroke-width="6" stroke-linecap="butt"/><path d="M 15.6 17.4 A 24.5 24.5 0 0 1 48.4 17.4" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><path d="M 20.5 22.8 A 17.2 17.2 0 0 1 43.5 22.8" stroke="currentColor" stroke-width="4.6" stroke-linecap="butt"/><path d="M 25.5 28.2 A 10.2 10.2 0 0 1 38.5 28.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="butt"/><circle cx="32" cy="35.5" r="3.8" fill="currentColor"/></svg>';
   var modeBtn = null;
 
   function updateButton(mode, isDark) {
