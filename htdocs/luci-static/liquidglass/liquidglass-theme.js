@@ -3,6 +3,9 @@
   var STORAGE_KEY = "luci-theme-liquidglass-mode";
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var currentSection = "status";
+  var jellyInstances = [];
+  var jellyResizeRaf = null;
+  var topmenuObserver = null;
 
   function detectSection(str) {
     var s = (str || "").toLowerCase();
@@ -88,12 +91,219 @@
     });
   }
 
+  /* ===== 菜单果冻滑动底色引擎 (Jelly Pill Transition) ===== */
+  function findDirectChild(container, el) {
+    while (el && el !== container) {
+      if (el.parentNode === container) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function attachJellyPill(container, pillClass, activeSelector, opts) {
+    if (!container || container.dataset.lgJellyBound === "1") return null;
+    container.dataset.lgJellyBound = "1";
+    container.classList.add("lg-has-jelly");
+
+    var options = opts || {};
+    var pill = container.querySelector(":scope > ." + pillClass);
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = pillClass;
+      pill.setAttribute("aria-hidden", "true");
+      container.insertBefore(pill, container.firstChild);
+    }
+
+    var glideTimer = null;
+    var lastTarget = null;
+
+    function getActiveItem() {
+      var active = activeSelector ? container.querySelector(activeSelector) : null;
+      if (!active) return null;
+      return findDirectChild(container, active) || active;
+    }
+
+    function hidePill() {
+      if (glideTimer) {
+        clearTimeout(glideTimer);
+        glideTimer = null;
+      }
+      pill.classList.remove("is-gliding");
+      pill.classList.remove("is-visible");
+      pill.style.opacity = "0";
+      lastTarget = null;
+    }
+
+    function movePill(target, immediate) {
+      if (!target || target === pill || !container.contains(target)) {
+        hidePill();
+        return;
+      }
+      var w = target.offsetWidth;
+      var h = target.offsetHeight;
+      if (!w || !h) {
+        hidePill();
+        return;
+      }
+      var x = target.offsetLeft;
+      var y = target.offsetTop;
+
+      if (immediate) {
+        var prevTransition = pill.style.transition;
+        pill.style.transition = "none";
+        pill.style.width = w + "px";
+        pill.style.height = h + "px";
+        pill.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+        pill.style.opacity = "1";
+        pill.classList.add("is-visible");
+        void pill.offsetWidth;
+        pill.style.transition = prevTransition;
+      } else {
+        var changed = lastTarget !== target;
+        pill.style.width = w + "px";
+        pill.style.height = h + "px";
+        pill.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+        pill.style.opacity = "1";
+        pill.classList.add("is-visible");
+        if (changed) {
+          pill.classList.add("is-gliding");
+          if (glideTimer) clearTimeout(glideTimer);
+          glideTimer = setTimeout(function () {
+            pill.classList.remove("is-gliding");
+            glideTimer = null;
+          }, 260);
+        }
+      }
+      lastTarget = target;
+    }
+
+    function handlePointerEnter(e) {
+      var item = findDirectChild(container, e.target);
+      if (!item || item === pill || item.tagName !== "LI") return;
+      movePill(item, false);
+    }
+
+    container.addEventListener("mouseenter", function (e) {
+      var item = findDirectChild(container, e.target);
+      if (item && item !== pill && item.tagName === "LI") {
+        movePill(item, false);
+      }
+    }, true);
+    container.addEventListener("focusin", handlePointerEnter);
+
+    container.addEventListener("mouseleave", function () {
+      var active = getActiveItem();
+      if (options.respectOpenDropdown && container.querySelector(".open, .show, li.open")) {
+        return;
+      }
+      if (active) {
+        movePill(active, false);
+      } else {
+        hidePill();
+      }
+    });
+
+    var initial = getActiveItem();
+    if (initial) {
+      movePill(initial, true);
+    } else {
+      hidePill();
+    }
+
+    var instance = {
+      container: container,
+      reposition: function (immediate) {
+        var active = getActiveItem();
+        if (active) {
+          movePill(active, !!immediate);
+        } else if (lastTarget && container.contains(lastTarget) && lastTarget.offsetWidth > 0) {
+          movePill(lastTarget, !!immediate);
+        } else {
+          hidePill();
+        }
+      }
+    };
+    jellyInstances.push(instance);
+    return instance;
+  }
+
+  function repositionAllJelly(immediate) {
+    for (var i = 0; i < jellyInstances.length; i++) {
+      if (document.body.contains(jellyInstances[i].container)) {
+        jellyInstances[i].reposition(immediate);
+      }
+    }
+  }
+
+  function initJellyPills() {
+    /* a) 顶部主菜单 (#topmenu / header .nav) */
+    var topMenus = document.querySelectorAll("#topmenu, header .nav");
+    for (var i = 0; i < topMenus.length; i++) {
+      attachJellyPill(
+        topMenus[i],
+        "lg-jelly-pill",
+        ":scope > li.active, :scope > li.selected, :scope > li.open",
+        { respectOpenDropdown: true }
+      );
+    }
+
+    /* b) 页面二级标签栏 (.tabs, .cbi-tabmenu) */
+    var tabBars = document.querySelectorAll(".tabs, .cbi-tabmenu");
+    for (var j = 0; j < tabBars.length; j++) {
+      attachJellyPill(
+        tabBars[j],
+        "lg-jelly-pill",
+        ":scope > li.active, :scope > li.cbi-tab, :scope > li[aria-selected='true']",
+        { respectOpenDropdown: false }
+      );
+    }
+
+    /* c) 下拉菜单内部 (.dropdown-menu) */
+    var dropdowns = document.querySelectorAll(".dropdown-menu");
+    for (var k = 0; k < dropdowns.length; k++) {
+      attachJellyPill(
+        dropdowns[k],
+        "lg-dropdown-jelly",
+        ":scope > li.active, :scope > li.selected",
+        { respectOpenDropdown: false }
+      );
+    }
+
+    /* 监听 #topmenu 动态渲染完成 */
+    var topmenu = document.getElementById("topmenu");
+    if (topmenu && !topmenuObserver && typeof MutationObserver === "function") {
+      topmenuObserver = new MutationObserver(function () {
+        initJellyPills();
+        repositionAllJelly(true);
+      });
+      topmenuObserver.observe(topmenu, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  function bindJellyResize() {
+    if (window._lgJellyResizeBound) return;
+    window._lgJellyResizeBound = true;
+    window.addEventListener("resize", function () {
+      if (jellyResizeRaf) cancelAnimationFrame(jellyResizeRaf);
+      jellyResizeRaf = requestAnimationFrame(function () {
+        jellyResizeRaf = null;
+        repositionAllJelly(true);
+      });
+    });
+  }
+
   function injectHeaderElements() {
     applyFavicon();
     currentSection = detectSection((document.body.getAttribute("data-page") || "") + " " + window.location.pathname);
     setSection(currentSection);
     bindMenuHoverGlow();
-    setTimeout(bindMenuHoverGlow, 600);
+    initJellyPills();
+    bindJellyResize();
+    setTimeout(function () {
+      bindMenuHoverGlow();
+      initJellyPills();
+      repositionAllJelly(true);
+    }, 600);
 
     var brand = document.querySelector("header .brand");
     if (brand && !brand.querySelector(".lg-spark-icon")) {
