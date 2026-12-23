@@ -45,8 +45,9 @@ jobs:
       - name: Prepare feeds and compile luci-theme-gemini APK
         run: |
           cd sdk
-          ./scripts/feeds update luci
-          ./scripts/feeds install -a -p luci
+          ./scripts/feeds update base luci
+          ./scripts/feeds install -a -p base
+          ./scripts/feeds install luci-base luci-theme-bootstrap
           mkdir -p package/luci-theme-gemini
           cp -r "${GITHUB_WORKSPACE}/Makefile" \
                 "${GITHUB_WORKSPACE}/htdocs" \
