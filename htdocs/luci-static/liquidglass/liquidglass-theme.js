@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var STORAGE_KEY = "luci-theme-gemini-mode";
+  var STORAGE_KEY = "luci-theme-liquidglass-mode";
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   var currentSection = "status";
 
@@ -15,7 +15,7 @@
   }
 
   function setSection(sec) {
-    document.documentElement.setAttribute("data-gm-section", sec || "status");
+    document.documentElement.setAttribute("data-lg-section", sec || "status");
   }
 
   function getSavedMode() {
@@ -39,12 +39,12 @@
   function applyTheme(mode) {
     var isDark = resolveDark(mode);
     document.documentElement.setAttribute("data-darkmode", isDark ? "true" : "false");
-    document.documentElement.setAttribute("data-gemini-mode", mode);
+    document.documentElement.setAttribute("data-liquidglass-mode", mode);
     updateButton(mode, isDark);
   }
 
   function applyFavicon() {
-    var href = "/luci-static/gemini/favicon.svg";
+    var href = "/luci-static/liquidglass/favicon.svg";
     document.querySelectorAll('link[rel*="icon"]').forEach(function (el) { el.parentNode.removeChild(el); });
     var link = document.createElement("link");
     link.rel = "icon";
@@ -63,7 +63,7 @@
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
   var LABELS = { auto: "自动", light: "浅色", dark: "深色" };
-  var SPARK_SVG = '<svg class="gm-spark-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 48.2 22.8 A 20.5 20.5 0 1 1 15.8 22.8" stroke="#432CA8" stroke-width="6.5" stroke-linecap="butt"/><path d="M 13.8 16.0 A 26.8 26.8 0 0 1 50.2 16.0" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt"/><path d="M 19.2 21.8 A 18.8 18.8 0 0 1 44.8 21.8" stroke="currentColor" stroke-width="5.0" stroke-linecap="butt"/><path d="M 24.8 27.6 A 11.0 11.0 0 0 1 39.2 27.6" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><circle cx="32" cy="35.5" r="4.2" fill="currentColor"/></svg>';
+  var SPARK_SVG = '<svg class="lg-spark-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 48.2 22.8 A 20.5 20.5 0 1 1 15.8 22.8" stroke="#432CA8" stroke-width="6.5" stroke-linecap="butt"/><path d="M 13.8 16.0 A 26.8 26.8 0 0 1 50.2 16.0" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt"/><path d="M 19.2 21.8 A 18.8 18.8 0 0 1 44.8 21.8" stroke="currentColor" stroke-width="5.0" stroke-linecap="butt"/><path d="M 24.8 27.6 A 11.0 11.0 0 0 1 39.2 27.6" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><circle cx="32" cy="35.5" r="4.2" fill="currentColor"/></svg>';
   var modeBtn = null;
 
   function updateButton(mode, isDark) {
@@ -96,15 +96,15 @@
     setTimeout(bindMenuHoverGlow, 600);
 
     var brand = document.querySelector("header .brand");
-    if (brand && !brand.querySelector(".gm-spark-icon")) {
+    if (brand && !brand.querySelector(".lg-spark-icon")) {
       brand.insertAdjacentHTML("afterbegin", SPARK_SVG);
     }
     var target = document.getElementById("indicators") || document.querySelector("header > .fill > .container") || document.querySelector("header");
-    if (target && !document.getElementById("gm-mode-toggle")) {
+    if (target && !document.getElementById("lg-mode-toggle")) {
       modeBtn = document.createElement("button");
-      modeBtn.id = "gm-mode-toggle";
+      modeBtn.id = "lg-mode-toggle";
       modeBtn.type = "button";
-      modeBtn.className = "gm-mode-btn";
+      modeBtn.className = "lg-mode-btn";
       modeBtn.addEventListener("click", function () {
         var current = getSavedMode();
         var next = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
