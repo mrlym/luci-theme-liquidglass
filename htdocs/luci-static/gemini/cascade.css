@@ -222,11 +222,7 @@ header .nav > li > a {
   transition: background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
 }
 header .nav > li:hover > a,
-header .nav > li.open > a {
-  opacity: 1;
-  background: var(--gm-glass-hover) !important;
-  color: var(--gm-text) !important;
-}
+header .nav > li.open > a,
 header .nav > li.active > a {
   opacity: 1 !important;
   background: var(--gm-pill-active-bg) !important;
