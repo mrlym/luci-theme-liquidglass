@@ -1,7 +1,7 @@
 @import url("../bootstrap/cascade.css");
 
-@property --lg-glow-1 { syntax: "<color>"; inherits: true; initial-value: rgba(98, 62, 224, 0.42); }
-@property --lg-glow-2 { syntax: "<color>"; inherits: true; initial-value: rgba(68, 42, 178, 0.22); }
+@property --lg-glow-1 { syntax: "<color>"; inherits: true; initial-value: rgba(37, 65, 168, 0.44); }
+@property --lg-glow-2 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 99, 216, 0.24); }
 
 /* ==========================================================================
    Light Mode — Airy Periwinkle-Lavender Sky + Pure White Active Pill
@@ -67,43 +67,43 @@
 }
 
 /* ==========================================================================
-   Dark Mode — Velvet Deep Purple Gradient (Matching Reference Screenshot)
+   Dark Mode — Midnight Blue to Royal Blue Gradient
    ========================================================================== */
 :root[data-darkmode="true"] {
   color-scheme: dark;
-  --lg-bg: #0b0820;
-  --lg-bg-gradient: linear-gradient(135deg, #0b0720 0%, #191046 38%, #2d1e7c 72%, #442db4 100%);
-  --lg-card-gradient: linear-gradient(145deg, rgba(44, 32, 98, 0.72) 0%, rgba(23, 18, 58, 0.62) 55%, rgba(56, 36, 126, 0.58) 100%);
-  --lg-glow-1: rgba(92, 62, 218, 0.44);
-  --lg-glow-2: rgba(66, 46, 178, 0.24);
+  --lg-bg: #020308;
+  --lg-bg-gradient: linear-gradient(155deg, #020308 0%, #060b1c 36%, #0f1d48 72%, #1d3580 100%);
+  --lg-card-gradient: linear-gradient(145deg, rgba(22, 34, 76, 0.72) 0%, rgba(12, 20, 48, 0.64) 55%, rgba(30, 48, 108, 0.58) 100%);
+  --lg-glow-1: rgba(37, 65, 168, 0.46);
+  --lg-glow-2: rgba(59, 99, 216, 0.24);
 
-  --lg-pill-track: rgba(70, 62, 134, 0.42);
+  --lg-pill-track: rgba(24, 38, 86, 0.46);
   --lg-pill-active-bg: #000000;
   --lg-pill-active-text: #ffffff;
   --lg-pill-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 
-  --lg-glass: rgba(46, 40, 96, 0.36);
-  --lg-glass-strong: rgba(58, 50, 118, 0.54);
-  --lg-menu-bg: rgba(22, 24, 52, 0.97);
-  --lg-header-bg: rgba(22, 24, 52, 0.92);
+  --lg-glass: rgba(20, 32, 72, 0.38);
+  --lg-glass-strong: rgba(28, 44, 96, 0.56);
+  --lg-menu-bg: rgba(14, 22, 52, 0.97);
+  --lg-header-bg: rgba(14, 22, 52, 0.92);
   --lg-glass-subtle: rgba(255, 255, 255, 0.05);
-  --lg-glass-hover: rgba(255, 255, 255, 0.10);
-  --lg-glass-border: rgba(196, 190, 255, 0.34);
-  --lg-glass-border-outer: rgba(188, 182, 255, 0.18);
-  --lg-specular-top: rgba(236, 232, 255, 0.28);
-  --lg-specular-bottom: rgba(146, 136, 255, 0.16);
+  --lg-glass-hover: rgba(130, 168, 255, 0.12);
+  --lg-glass-border: rgba(130, 168, 255, 0.34);
+  --lg-glass-border-outer: rgba(130, 168, 255, 0.18);
+  --lg-specular-top: rgba(188, 212, 255, 0.28);
+  --lg-specular-bottom: rgba(88, 130, 238, 0.18);
 
-  --lg-text: #f4f4fc;
-  --lg-text-secondary: #d2d0ec;
-  --lg-text-muted: #9a97be;
-  --lg-primary: #a59bff;
-  --lg-primary-hover: #c5bfff;
-  --lg-on-primary: #09061a;
+  --lg-text: #f0f4ff;
+  --lg-text-secondary: #c9d6f5;
+  --lg-text-muted: #8ea1cc;
+  --lg-primary: #6b95ff;
+  --lg-primary-hover: #96b4ff;
+  --lg-on-primary: #040818;
   --lg-danger: #f28b82;
   --lg-danger-bg: rgba(242, 139, 130, 0.18);
-  --lg-spark-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 52%, #fb7185 100%);
+  --lg-spark-gradient: linear-gradient(135deg, #2541a8 0%, #3b63d8 52%, #82a8ff 100%);
 
-  --lg-shadow-outer: 0 10px 28px rgba(4, 3, 14, 0.36);
+  --lg-shadow-outer: 0 10px 28px rgba(2, 4, 14, 0.42);
   --lg-shadow-glass:
     inset 0 1px 1px var(--lg-specular-top),
     inset 0 -1px 1px var(--lg-specular-bottom),
@@ -113,13 +113,13 @@
     inset 0 -1px 1px var(--lg-specular-bottom),
     0 14px 40px rgba(0, 0, 0, 0.60);
 
-  --background-color-high: rgba(48, 42, 102, 0.48);
-  --background-color-medium: #0b0820;
+  --background-color-high: rgba(24, 38, 86, 0.50);
+  --background-color-medium: #020308;
   --background-color-low: rgba(255, 255, 255, 0.05);
-  --text-color-high: #f4f4fc;
-  --text-color-medium: #d2d0ec;
-  --border-color-medium: rgba(188, 182, 255, 0.18);
-  --primary-color-high: #a59bff;
+  --text-color-high: #f0f4ff;
+  --text-color-medium: #c9d6f5;
+  --border-color-medium: rgba(130, 168, 255, 0.18);
+  --primary-color-high: #6b95ff;
 }
 
 /* Per-Menu Harmonic Ambient Glow */
@@ -129,13 +129,13 @@
 :root[data-lg-section="network"]  { --lg-glow-1: rgba(124, 148, 255, 0.48); --lg-glow-2: rgba(166, 192, 255, 0.28); }
 :root[data-lg-section="vpn"]      { --lg-glow-1: rgba(192, 148, 255, 0.46); --lg-glow-2: rgba(232, 188, 255, 0.26); }
 
-:root[data-darkmode="true"][data-lg-section="status"]   { --lg-glow-1: rgba(82, 58, 212, 0.44); --lg-glow-2: rgba(54, 42, 168, 0.22); }
-:root[data-darkmode="true"][data-lg-section="system"]   { --lg-glow-1: rgba(118, 66, 232, 0.48); --lg-glow-2: rgba(88, 52, 196, 0.24); }
-:root[data-darkmode="true"][data-lg-section="services"] { --lg-glow-1: rgba(56, 86, 216, 0.40); --lg-glow-2: rgba(46, 108, 188, 0.20); }
-:root[data-darkmode="true"][data-lg-section="network"]  { --lg-glow-1: rgba(74, 62, 218, 0.46); --lg-glow-2: rgba(58, 88, 206, 0.22); }
-:root[data-darkmode="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(146, 66, 214, 0.46); --lg-glow-2: rgba(178, 68, 156, 0.20); }
+:root[data-darkmode="true"][data-lg-section="status"]   { --lg-glow-1: rgba(37, 65, 168, 0.46); --lg-glow-2: rgba(59, 99, 216, 0.24); }
+:root[data-darkmode="true"][data-lg-section="system"]   { --lg-glow-1: rgba(45, 76, 192, 0.46); --lg-glow-2: rgba(72, 114, 228, 0.24); }
+:root[data-darkmode="true"][data-lg-section="services"] { --lg-glow-1: rgba(32, 86, 196, 0.44); --lg-glow-2: rgba(56, 128, 224, 0.22); }
+:root[data-darkmode="true"][data-lg-section="network"]  { --lg-glow-1: rgba(38, 72, 184, 0.46); --lg-glow-2: rgba(62, 108, 222, 0.24); }
+:root[data-darkmode="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(52, 82, 204, 0.46); --lg-glow-2: rgba(88, 124, 232, 0.22); }
 
-/* Base & Fixed Purple Gradient Backdrop */
+/* Base & Fixed Gradient Backdrop */
 html, body {
   min-height: 100%;
   background-color: var(--lg-bg) !important;
@@ -164,7 +164,7 @@ h2 { font-size: 1.32rem !important; font-weight: 600; margin: 0.2rem 0 0.7rem !i
 h3 { font-size: 0.96rem !important; font-weight: 600; margin: 0 0 0.55rem !important; border-bottom: none !important; color: var(--lg-text); }
 code, pre, .monospace { font-family: var(--lg-mono); font-size: 12px; }
 
-/* Borderless Transparent Top Header */
+/* Borderless Transparent Top Header — Left Aligned */
 header {
   position: relative !important;
   top: 0;
@@ -183,10 +183,21 @@ header {
   padding: 6px 12px !important;
   overflow: visible !important;
 }
-header > .fill { background: transparent !important; box-shadow: none !important; border: none !important; width: 100%; }
-header > .fill > .container {
+header > .fill,
+header .fill {
   display: flex !important;
   align-items: center;
+  justify-content: flex-start;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  width: 100%;
+}
+header > .fill > .container,
+header .container {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
   flex-wrap: nowrap;
   width: 100%;
   max-width: 1160px;
@@ -201,18 +212,25 @@ header .brand {
   color: var(--lg-text) !important;
   font-weight: 600 !important;
   font-size: 0.94rem !important;
-  padding: 4px 10px 4px 6px !important;
-  border-radius: 9999px;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
   text-shadow: none !important;
   white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
-header .brand:hover { background: var(--lg-glass-hover); }
+header .brand:hover {
+  background: var(--lg-pill-active-bg) !important;
+  color: var(--lg-pill-active-text) !important;
+  box-shadow: var(--lg-pill-active-shadow) !important;
+}
 .lg-spark-icon { width: 18px; height: 18px; flex-shrink: 0; }
 
 /* Top Nav Pills */
 header .nav, header ul.nav#topmenu {
   display: flex !important;
   align-items: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   list-style: none;
   margin: 0 !important;
@@ -307,7 +325,14 @@ header .dropdown-menu li.active > a {
 }
 
 /* Indicators & Compact Mode Pill */
-#indicators { margin-left: auto; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+#indicators,
+header .pull-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
 #indicators > span[data-indicator] {
   background: var(--lg-glass-subtle) !important;
   color: var(--lg-text) !important;
@@ -440,6 +465,7 @@ input[type="text"], input[type="password"], input[type="number"], input[type="se
 input:focus, select:focus {
   background-color: var(--lg-glass-strong) !important;
   border-color: var(--lg-primary) !important;
+  box-shadow: 0 0 0 2px rgba(130, 168, 255, 0.28) !important;
   outline: none !important;
 }
 textarea.cbi-input-textarea {
@@ -453,6 +479,7 @@ textarea.cbi-input-textarea {
 textarea.cbi-input-textarea:focus {
   background-color: var(--lg-glass-strong);
   border-color: var(--lg-primary);
+  box-shadow: 0 0 0 2px rgba(130, 168, 255, 0.28);
   outline: none;
 }
 .cbi-page-actions {
@@ -470,87 +497,118 @@ textarea.cbi-input-textarea:focus {
 }
 .ifacebox { background: var(--lg-glass-subtle) !important; border: 1px solid var(--lg-glass-border) !important; border-radius: 14px !important; overflow: hidden; }
 .ifacebox .ifacebox-head { background: var(--lg-pill-track) !important; color: var(--lg-text) !important; padding: 5px 10px !important; font-size: 12.5px; font-weight: 600; text-shadow: none !important; }
-#modal_overlay { background: rgba(9, 6, 26, 0.56) !important; backdrop-filter: blur(10px); }
+#modal_overlay { background: rgba(2, 4, 14, 0.58) !important; backdrop-filter: blur(10px); }
 #modal_overlay > .modal { background: var(--lg-card-gradient) !important; backdrop-filter: var(--lg-blur-strong); border: 1px solid var(--lg-glass-border) !important; border-radius: 22px !important; box-shadow: var(--lg-shadow-float) !important; padding: 18px !important; }
 
-/* Fix spinner icon overlapping text */
+/* Completely fix spinner icon overlapping text */
 .spinning,
-.modal .spinning,
 p.spinning,
-div.spinning {
-  position: relative;
-  padding-left: 44px !important;
-  min-height: 28px;
+div.spinning,
+span.spinning,
+#modal_overlay .modal .spinning,
+#modal_overlay .modal p.spinning {
+  position: relative !important;
+  padding-left: 48px !important;
+  min-height: 32px !important;
+  line-height: 1.5 !important;
 }
 .spinning::before,
-.modal .spinning::before,
-p.spinning::before,
-div.spinning::before {
-  position: absolute;
-  left: 6px;
-  top: 50%;
-  margin-top: -11px;
-  width: 22px;
-  height: 22px;
+#modal_overlay .modal .spinning::before {
+  position: absolute !important;
+  left: 4px !important;
+  top: 50% !important;
+  margin-top: -12px !important;
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
 }
 
 footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; color: var(--lg-text-muted) !important; font-size: 12px; border-top: none !important; text-align: center; }
 
-/* Mobile Responsive Header Fix — Clean 2-Row Structure, Single-Line Nav, No Overlap */
-@media screen and (max-width: 768px) {
+/* Mobile Responsive Header — Default-Theme Style Single-Row Layout */
+@media (max-width: 768px) {
   body { padding-top: 0 !important; }
   header {
     top: 0;
     left: 0;
     right: 0;
     border-radius: 0 !important;
-    padding: 6px 10px !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
-  header > .fill > .container {
-    flex-wrap: wrap !important;
-    align-items: center;
-    row-gap: 4px;
+  header > .fill > .container,
+  header .fill > .container,
+  header .container {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 6px 8px !important;
+    overflow: visible !important;
   }
   header .brand {
-    order: 1;
-    padding: 2px 6px !important;
-    font-size: 0.9rem !important;
-  }
-  #indicators {
-    order: 2;
-    margin-left: auto;
-    gap: 4px;
+    display: none !important;
   }
   header .nav,
   header ul.nav#topmenu {
-    order: 3;
-    width: 100% !important;
+    order: 1 !important;
     display: flex !important;
     flex-wrap: nowrap !important;
-    justify-content: space-between;
-    align-items: center;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 1px !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
     overflow: visible !important;
-    gap: 2px;
-    padding-top: 2px !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: none !important;
+    padding-top: 0 !important;
   }
   header .nav > li {
-    flex: 1 1 auto;
-    text-align: center;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    text-align: left;
   }
   header .nav > li > a {
-    justify-content: center;
-    width: 100%;
-    padding: 4px 6px !important;
+    padding: 5px 6px !important;
     font-size: 12.5px !important;
+    white-space: nowrap !important;
+    width: auto;
+  }
+  header .nav > li > .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    min-width: 148px !important;
+    margin-top: 4px !important;
   }
   header .nav > li:last-child > .dropdown-menu,
   header .nav > li:nth-last-child(2) > .dropdown-menu {
     left: auto !important;
     right: 0 !important;
   }
+  #indicators,
+  header .pull-right {
+    order: 2 !important;
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  #indicators > span[data-indicator] {
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+  }
+  .lg-mode-btn {
+    padding: 0 6px !important;
+  }
+  .lg-mode-btn span {
+    display: none !important;
+  }
   #maincontent.container { padding: 4px 8px 24px !important; }
   .cbi-section { padding: 10px 12px !important; border-radius: 16px !important; }
   .table { display: block; overflow-x: auto; }
-  .lg-mode-btn span { display: none; }
 }
