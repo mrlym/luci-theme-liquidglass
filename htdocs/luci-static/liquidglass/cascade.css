@@ -21,7 +21,7 @@
 
   --lg-glass: rgba(255, 255, 255, 0.54);
   --lg-glass-strong: rgba(255, 255, 255, 0.72);
-  --lg-menu-bg: rgba(244, 247, 255, 0.97);
+  --lg-menu-bg: rgba(244, 247, 255, 0.70);
   --lg-header-bg: rgba(240, 244, 255, 0.92);
   --lg-glass-subtle: rgba(255, 255, 255, 0.34);
   --lg-glass-hover: rgba(255, 255, 255, 0.55);
@@ -42,7 +42,7 @@
 
   --lg-blur: blur(24px) saturate(190%);
   --lg-blur-strong: blur(30px) saturate(210%);
-  --lg-menu-blur: blur(28px) saturate(160%);
+  --lg-menu-blur: blur(28px) saturate(180%);
   --lg-shadow-outer: 0 6px 22px rgba(72, 96, 196, 0.10);
   --lg-shadow-glass:
     inset 0 1.5px 1px var(--lg-specular-top),
@@ -84,7 +84,7 @@
 
   --lg-glass: rgba(20, 32, 72, 0.38);
   --lg-glass-strong: rgba(28, 44, 96, 0.56);
-  --lg-menu-bg: rgba(14, 22, 52, 0.97);
+  --lg-menu-bg: rgba(14, 22, 52, 0.70);
   --lg-header-bg: rgba(14, 22, 52, 0.92);
   --lg-glass-subtle: rgba(255, 255, 255, 0.05);
   --lg-glass-hover: rgba(130, 168, 255, 0.12);
