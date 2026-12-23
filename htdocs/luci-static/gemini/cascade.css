@@ -20,6 +20,8 @@
 
   --gm-glass: rgba(255, 255, 255, 0.54);
   --gm-glass-strong: rgba(255, 255, 255, 0.72);
+  --gm-menu-bg: rgba(244, 247, 255, 0.97);
+  --gm-header-bg: rgba(240, 244, 255, 0.92);
   --gm-glass-subtle: rgba(255, 255, 255, 0.34);
   --gm-glass-hover: rgba(255, 255, 255, 0.55);
   --gm-glass-border: rgba(255, 255, 255, 0.82);
@@ -39,6 +41,7 @@
 
   --gm-blur: blur(24px) saturate(190%);
   --gm-blur-strong: blur(30px) saturate(210%);
+  --gm-menu-blur: blur(28px) saturate(160%);
   --gm-shadow-outer: 0 6px 22px rgba(72, 96, 196, 0.10);
   --gm-shadow-glass:
     inset 0 1.5px 1px var(--gm-specular-top),
@@ -79,6 +82,8 @@
 
   --gm-glass: rgba(46, 40, 96, 0.36);
   --gm-glass-strong: rgba(58, 50, 118, 0.54);
+  --gm-menu-bg: rgba(22, 24, 52, 0.97);
+  --gm-header-bg: rgba(22, 24, 52, 0.92);
   --gm-glass-subtle: rgba(255, 255, 255, 0.05);
   --gm-glass-hover: rgba(255, 255, 255, 0.10);
   --gm-glass-border: rgba(196, 190, 255, 0.34);
@@ -164,7 +169,7 @@ header {
   max-width: 1180px;
   margin: 0 auto !important;
   z-index: 950;
-  background: var(--gm-pill-track) !important;
+  background: var(--gm-header-bg) !important;
   backdrop-filter: var(--gm-blur-strong);
   -webkit-backdrop-filter: var(--gm-blur-strong);
   border: none !important;
@@ -235,6 +240,15 @@ header .nav > li.active > a {
 }
 
 /* Inner Floating Glass Dropdown (Keeps Inner Rim) */
+.dropdown-menu,
+.cbi-dropdown > ul {
+  background: var(--gm-menu-bg) !important;
+  backdrop-filter: var(--gm-menu-blur);
+  -webkit-backdrop-filter: var(--gm-menu-blur);
+  border: 1px solid var(--gm-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--gm-shadow-float) !important;
+}
 header .nav > li > .dropdown-menu {
   position: absolute !important;
   top: calc(100% + 7px) !important;
@@ -243,9 +257,9 @@ header .nav > li > .dropdown-menu {
   min-width: 154px !important;
   padding: 4px !important;
   margin: 0 !important;
-  background: var(--gm-glass-strong) !important;
-  backdrop-filter: var(--gm-blur-strong);
-  -webkit-backdrop-filter: var(--gm-blur-strong);
+  background: var(--gm-menu-bg) !important;
+  backdrop-filter: var(--gm-menu-blur);
+  -webkit-backdrop-filter: var(--gm-menu-blur);
   border: 1px solid var(--gm-glass-border) !important;
   border-radius: 18px !important;
   box-shadow: var(--gm-shadow-float) !important;
