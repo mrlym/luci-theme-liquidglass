@@ -23,6 +23,19 @@
     document.documentElement.setAttribute("data-gemini-mode", mode);
     updateButton(mode, isDark);
   }
+  function applyFavicon() {
+    var href = "/luci-static/gemini/favicon.svg";
+    document.querySelectorAll('link[rel*="icon"]').forEach(function (el) { el.parentNode.removeChild(el); });
+    var link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = href;
+    document.head.appendChild(link);
+    var apple = document.createElement("link");
+    apple.rel = "apple-touch-icon";
+    apple.href = href;
+    document.head.appendChild(apple);
+  }
   var ICONS = {
     auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 7a5 5 0 0 1 0 10"/></svg>',
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
@@ -37,11 +50,12 @@
     modeBtn.title = "主题模式：" + LABELS[mode] + (mode === "auto" ? (isDark ? "（当前深色）" : "（当前浅色）") : "") + "，点击切换";
   }
   function injectHeaderElements() {
+    applyFavicon();
     var brand = document.querySelector("header .brand");
     if (brand && !brand.querySelector(".gm-spark-icon")) {
       brand.insertAdjacentHTML("afterbegin", SPARK_SVG);
     }
-    var target = document.getElementById("indicators") || document.querySelector("header");
+    var target = document.getElementById("indicators") || document.querySelector("header > .fill > .container") || document.querySelector("header");
     if (target && !document.getElementById("gm-mode-toggle")) {
       modeBtn = document.createElement("button");
       modeBtn.id = "gm-mode-toggle";
