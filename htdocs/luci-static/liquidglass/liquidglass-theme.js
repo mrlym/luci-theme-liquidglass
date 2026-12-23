@@ -38,6 +38,7 @@
 
   function applyTheme(mode) {
     var isDark = resolveDark(mode);
+    document.documentElement.setAttribute("data-lg-dark", isDark ? "true" : "false");
     document.documentElement.setAttribute("data-darkmode", isDark ? "true" : "false");
     document.documentElement.setAttribute("data-liquidglass-mode", mode);
     updateButton(mode, isDark);
@@ -123,6 +124,15 @@
     else if (typeof mq.addListener === "function") mq.addListener(onChange);
   }
   applyTheme(getSavedMode());
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectHeaderElements);
-  else injectHeaderElements();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      applyTheme(getSavedMode());
+      injectHeaderElements();
+    });
+  } else {
+    injectHeaderElements();
+  }
+  window.addEventListener("load", function () {
+    applyTheme(getSavedMode());
+  });
 })();
