@@ -1,95 +1,132 @@
 @import url("../bootstrap/cascade.css");
 
-@property --gm-glow-1 { syntax: "<color>"; inherits: true; initial-value: rgba(37, 99, 235, 0.36); }
-@property --gm-glow-2 { syntax: "<color>"; inherits: true; initial-value: rgba(59, 130, 246, 0.14); }
+@property --gm-glow-1 { syntax: "<color>"; inherits: true; initial-value: rgba(36, 62, 168, 0.52); }
+@property --gm-glow-2 { syntax: "<color>"; inherits: true; initial-value: rgba(72, 96, 196, 0.22); }
 
-/* Light Mode (Compact Gemini iOS + Liquid Glass) */
+/* ==========================================================================
+   Light Mode — Airy Periwinkle-Lavender Sky + Ice Liquid Glass + Pure White Active Pill
+   ========================================================================== */
 :root {
   color-scheme: light;
-  --gm-bg: #f4f7fc;
-  --gm-glow-1: rgba(59, 130, 246, 0.22);
-  --gm-glow-2: rgba(147, 197, 253, 0.10);
-  --gm-glass: rgba(255, 255, 255, 0.64);
-  --gm-glass-strong: rgba(255, 255, 255, 0.82);
-  --gm-glass-subtle: rgba(255, 255, 255, 0.44);
-  --gm-glass-hover: rgba(15, 23, 42, 0.06);
-  --gm-glass-active: rgba(26, 115, 232, 0.14);
-  --gm-glass-border: rgba(255, 255, 255, 0.86);
-  --gm-glass-border-outer: rgba(15, 23, 42, 0.09);
+  --gm-bg: #dbe6ff;
+  --gm-glow-1: rgba(132, 158, 255, 0.56);
+  --gm-glow-2: rgba(182, 198, 255, 0.34);
+
+  /* Liquid Glass Surfaces matching Light Screenshot */
+  --gm-pill-track: rgba(255, 255, 255, 0.34);
+  --gm-pill-active-bg: #ffffff;
+  --gm-pill-active-text: #000000;
+  --gm-pill-active-shadow: 0 2px 8px rgba(72, 96, 196, 0.16);
+
+  --gm-glass: rgba(255, 255, 255, 0.52);
+  --gm-glass-strong: rgba(255, 255, 255, 0.68);
+  --gm-glass-subtle: rgba(255, 255, 255, 0.32);
+  --gm-glass-hover: rgba(255, 255, 255, 0.55);
+  --gm-glass-border: rgba(255, 255, 255, 0.82);
+  --gm-glass-border-outer: rgba(92, 114, 204, 0.18);
   --gm-specular-top: rgba(255, 255, 255, 0.96);
-  --gm-text: #14171f;
-  --gm-text-secondary: #434a59;
-  --gm-text-muted: #667085;
-  --gm-primary: #1a73e8;
-  --gm-primary-hover: #0b57d0;
+  --gm-specular-bottom: rgba(99, 122, 214, 0.20);
+
+  --gm-text: #111318;
+  --gm-text-secondary: #2e3446;
+  --gm-text-muted: #58617a;
+  --gm-primary: #3b66f5;
+  --gm-primary-hover: #254ee0;
   --gm-on-primary: #ffffff;
   --gm-danger: #c5221f;
-  --gm-danger-bg: rgba(217, 48, 37, 0.12);
-  --gm-spark-gradient: linear-gradient(135deg, #4285f4 0%, #9b72cb 52%, #ea4335 100%);
-  --gm-blur: blur(22px) saturate(185%);
-  --gm-blur-strong: blur(28px) saturate(200%);
-  --gm-shadow-glass: inset 0 1px 0 var(--gm-specular-top), 0 6px 20px rgba(15, 23, 42, 0.06);
-  --gm-shadow-float: inset 0 1px 0 var(--gm-specular-top), 0 12px 32px rgba(15, 23, 42, 0.13);
+  --gm-danger-bg: rgba(217, 48, 37, 0.14);
+  --gm-spark-gradient: linear-gradient(135deg, #4285f4 0%, #8b72f4 52%, #d96570 100%);
+
+  --gm-blur: blur(24px) saturate(190%);
+  --gm-blur-strong: blur(30px) saturate(210%);
+  --gm-shadow-glass:
+    inset 0 1.5px 1px var(--gm-specular-top),
+    inset 0 -1px 1px var(--gm-specular-bottom),
+    0 6px 22px rgba(72, 96, 196, 0.12);
+  --gm-shadow-float:
+    inset 0 1.5px 1px var(--gm-specular-top),
+    inset 0 -1px 1px var(--gm-specular-bottom),
+    0 12px 32px rgba(72, 96, 196, 0.18);
+
   --gm-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
   --gm-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --background-color-high: rgba(255, 255, 255, 0.72);
-  --background-color-medium: #f4f7fc;
-  --background-color-low: rgba(255, 255, 255, 0.48);
-  --text-color-high: #14171f;
-  --text-color-medium: #434a59;
-  --border-color-medium: rgba(15, 23, 42, 0.09);
-  --primary-color-high: #1a73e8;
+
+  --background-color-high: rgba(255, 255, 255, 0.62);
+  --background-color-medium: #dbe6ff;
+  --background-color-low: rgba(255, 255, 255, 0.36);
+  --text-color-high: #111318;
+  --text-color-medium: #2e3446;
+  --border-color-medium: rgba(92, 114, 204, 0.18);
+  --primary-color-high: #3b66f5;
   transition: --gm-glow-1 0.55s ease, --gm-glow-2 0.55s ease;
 }
 
-/* Dark Mode (Gemini iOS OLED Black + Bottom Ambient Aurora Bloom) */
+/* ==========================================================================
+   Dark Mode — Deep Midnight Navy + Indigo Frosted Glass + Pure Black Active Pill
+   ========================================================================== */
 :root[data-darkmode="true"] {
   color-scheme: dark;
-  --gm-bg: #000000;
-  --gm-glow-1: rgba(37, 99, 235, 0.38);
-  --gm-glow-2: rgba(59, 130, 246, 0.14);
-  --gm-glass: rgba(22, 25, 34, 0.62);
-  --gm-glass-strong: rgba(28, 32, 44, 0.80);
+  --gm-bg: #070b1a;
+  --gm-glow-1: rgba(34, 58, 158, 0.58);
+  --gm-glow-2: rgba(58, 78, 168, 0.24);
+
+  /* Liquid Glass Surfaces matching Dark Screenshot */
+  --gm-pill-track: rgba(68, 80, 122, 0.44);
+  --gm-pill-active-bg: #000000;
+  --gm-pill-active-text: #ffffff;
+  --gm-pill-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+
+  --gm-glass: rgba(40, 48, 78, 0.42);
+  --gm-glass-strong: rgba(52, 62, 98, 0.56);
   --gm-glass-subtle: rgba(255, 255, 255, 0.05);
   --gm-glass-hover: rgba(255, 255, 255, 0.10);
-  --gm-glass-active: rgba(255, 255, 255, 0.16);
-  --gm-glass-border: rgba(255, 255, 255, 0.15);
-  --gm-glass-border-outer: rgba(255, 255, 255, 0.09);
-  --gm-specular-top: rgba(255, 255, 255, 0.22);
-  --gm-text: #f2f4f8;
-  --gm-text-secondary: #b9bec9;
-  --gm-text-muted: #848a98;
-  --gm-primary: #8ab4f8;
-  --gm-primary-hover: #aecbfa;
-  --gm-on-primary: #062e6f;
+  --gm-glass-border: rgba(188, 204, 255, 0.34);
+  --gm-glass-border-outer: rgba(180, 198, 255, 0.16);
+  --gm-specular-top: rgba(235, 242, 255, 0.30);
+  --gm-specular-bottom: rgba(140, 165, 255, 0.16);
+
+  --gm-text: #f4f6fc;
+  --gm-text-secondary: #cfd6eb;
+  --gm-text-muted: #909ab8;
+  --gm-primary: #8fb4ff;
+  --gm-primary-hover: #b6ceff;
+  --gm-on-primary: #050a18;
   --gm-danger: #f28b82;
-  --gm-danger-bg: rgba(242, 139, 130, 0.16);
-  --gm-spark-gradient: linear-gradient(135deg, #60a5fa 0%, #c084fc 52%, #fb7185 100%);
-  --gm-shadow-glass: inset 0 1px 0 var(--gm-specular-top), 0 8px 24px rgba(0, 0, 0, 0.46);
-  --gm-shadow-float: inset 0 1px 0 var(--gm-specular-top), 0 14px 38px rgba(0, 0, 0, 0.65);
-  --background-color-high: rgba(24, 27, 36, 0.72);
-  --background-color-medium: #000000;
+  --gm-danger-bg: rgba(242, 139, 130, 0.18);
+  --gm-spark-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 52%, #fb7185 100%);
+
+  --gm-shadow-glass:
+    inset 0 1px 1px var(--gm-specular-top),
+    inset 0 -1px 1px var(--gm-specular-bottom),
+    0 8px 26px rgba(0, 0, 0, 0.48);
+  --gm-shadow-float:
+    inset 0 1px 1px var(--gm-specular-top),
+    inset 0 -1px 1px var(--gm-specular-bottom),
+    0 14px 40px rgba(0, 0, 0, 0.65);
+
+  --background-color-high: rgba(42, 50, 82, 0.54);
+  --background-color-medium: #070b1a;
   --background-color-low: rgba(255, 255, 255, 0.05);
-  --text-color-high: #f2f4f8;
-  --text-color-medium: #b9bec9;
-  --border-color-medium: rgba(255, 255, 255, 0.10);
-  --primary-color-high: #8ab4f8;
+  --text-color-high: #f4f6fc;
+  --text-color-medium: #cfd6eb;
+  --border-color-medium: rgba(180, 198, 255, 0.16);
+  --primary-color-high: #8fb4ff;
 }
 
-/* Per-Menu Dynamic Bottom Aurora Colors (Dark & Light) */
-:root[data-gm-section="status"] { --gm-glow-1: rgba(37, 99, 235, 0.24); --gm-glow-2: rgba(59, 130, 246, 0.10); }
-:root[data-gm-section="system"] { --gm-glow-1: rgba(124, 58, 237, 0.24); --gm-glow-2: rgba(139, 92, 246, 0.10); }
-:root[data-gm-section="services"] { --gm-glow-1: rgba(6, 182, 212, 0.22); --gm-glow-2: rgba(20, 184, 166, 0.09); }
-:root[data-gm-section="network"] { --gm-glow-1: rgba(79, 70, 229, 0.24); --gm-glow-2: rgba(56, 189, 248, 0.10); }
-:root[data-gm-section="vpn"] { --gm-glow-1: rgba(192, 132, 252, 0.24); --gm-glow-2: rgba(236, 72, 153, 0.10); }
+/* Per-Menu Dynamic Aurora Hue (Light & Dark) */
+:root[data-gm-section="status"]   { --gm-glow-1: rgba(132, 158, 255, 0.56); --gm-glow-2: rgba(182, 198, 255, 0.34); }
+:root[data-gm-section="system"]   { --gm-glow-1: rgba(158, 136, 255, 0.54); --gm-glow-2: rgba(196, 180, 255, 0.32); }
+:root[data-gm-section="services"] { --gm-glow-1: rgba(110, 192, 245, 0.52); --gm-glow-2: rgba(168, 220, 255, 0.30); }
+:root[data-gm-section="network"]  { --gm-glow-1: rgba(124, 148, 255, 0.56); --gm-glow-2: rgba(166, 192, 255, 0.32); }
+:root[data-gm-section="vpn"]      { --gm-glow-1: rgba(192, 148, 255, 0.52); --gm-glow-2: rgba(232, 188, 255, 0.30); }
 
-:root[data-darkmode="true"][data-gm-section="status"] { --gm-glow-1: rgba(37, 99, 235, 0.42); --gm-glow-2: rgba(59, 130, 246, 0.16); }
-:root[data-darkmode="true"][data-gm-section="system"] { --gm-glow-1: rgba(116, 72, 245, 0.44); --gm-glow-2: rgba(92, 62, 224, 0.16); }
-:root[data-darkmode="true"][data-gm-section="services"] { --gm-glow-1: rgba(6, 182, 212, 0.36); --gm-glow-2: rgba(20, 184, 166, 0.14); }
-:root[data-darkmode="true"][data-gm-section="network"] { --gm-glow-1: rgba(67, 56, 202, 0.44); --gm-glow-2: rgba(56, 189, 248, 0.16); }
-:root[data-darkmode="true"][data-gm-section="vpn"] { --gm-glow-1: rgba(168, 85, 247, 0.40); --gm-glow-2: rgba(236, 72, 153, 0.15); }
+:root[data-darkmode="true"][data-gm-section="status"]   { --gm-glow-1: rgba(34, 58, 158, 0.58); --gm-glow-2: rgba(58, 78, 168, 0.24); }
+:root[data-darkmode="true"][data-gm-section="system"]   { --gm-glow-1: rgba(96, 58, 212, 0.56); --gm-glow-2: rgba(82, 56, 184, 0.22); }
+:root[data-darkmode="true"][data-gm-section="services"] { --gm-glow-1: rgba(14, 116, 168, 0.50); --gm-glow-2: rgba(32, 136, 178, 0.20); }
+:root[data-darkmode="true"][data-gm-section="network"]  { --gm-glow-1: rgba(48, 66, 196, 0.58); --gm-glow-2: rgba(56, 126, 216, 0.22); }
+:root[data-darkmode="true"][data-gm-section="vpn"]      { --gm-glow-1: rgba(132, 62, 196, 0.52); --gm-glow-2: rgba(186, 72, 148, 0.20); }
 
-/* Base & Bottom Ambient Glow */
+/* Base & Ambient Backdrop */
 html, body {
   min-height: 100%;
   background-color: var(--gm-bg) !important;
@@ -105,7 +142,9 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(88% 58% at 50% 106%, var(--gm-glow-1) 0%, var(--gm-glow-2) 46%, transparent 78%);
+  background:
+    radial-gradient(92% 64% at 50% 104%, var(--gm-glow-1) 0%, var(--gm-glow-2) 48%, transparent 82%),
+    radial-gradient(60% 42% at 88% 8%, var(--gm-glow-2) 0%, transparent 72%);
 }
 body { padding-top: 58px !important; }
 a { color: var(--gm-primary); text-decoration: none; }
@@ -114,7 +153,7 @@ h2 { font-size: 1.32rem !important; font-weight: 600; margin: 0.2rem 0 0.7rem !i
 h3 { font-size: 0.96rem !important; font-weight: 600; margin: 0 0 0.55rem !important; border-bottom: none !important; color: var(--gm-text); }
 code, pre, .monospace { font-family: var(--gm-mono) !important; font-size: 12px; }
 
-/* Compact Floating Liquid Glass Header */
+/* Compact Floating Liquid Glass Pill Header */
 header {
   position: fixed !important;
   top: 6px;
@@ -123,14 +162,14 @@ header {
   max-width: 1180px;
   margin: 0 auto !important;
   z-index: 950;
-  background: var(--gm-glass-strong) !important;
+  background: var(--gm-pill-track) !important;
   backdrop-filter: var(--gm-blur-strong);
   -webkit-backdrop-filter: var(--gm-blur-strong);
   border: 1px solid var(--gm-glass-border) !important;
   border-radius: 9999px !important;
   box-shadow: var(--gm-shadow-float) !important;
   min-height: 44px !important;
-  padding: 2px 10px !important;
+  padding: 3px 8px !important;
   overflow: visible !important;
 }
 header > .fill { background: transparent !important; box-shadow: none !important; border: none !important; width: 100%; }
@@ -159,7 +198,7 @@ header .brand {
 header .brand:hover { background: var(--gm-glass-hover); }
 .gm-spark-icon { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* Compact Top Nav & Smooth Hover Floating Dropdown */
+/* Top Nav: Dark Active = Pure Black Pill + White Text | Light Active = Pure White Pill + Black Text */
 header .nav, header ul.nav#topmenu {
   display: flex !important;
   align-items: center;
@@ -173,36 +212,43 @@ header .nav > li { position: relative !important; float: none !important; displa
 header .nav > li > a {
   display: inline-flex !important;
   align-items: center;
-  color: var(--gm-text-secondary) !important;
+  color: var(--gm-text) !important;
+  opacity: 0.88;
   font-weight: 500;
   font-size: 13px !important;
-  padding: 5px 11px !important;
+  padding: 5px 13px !important;
   border-radius: 9999px !important;
   text-shadow: none !important;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
 }
 header .nav > li:hover > a,
-header .nav > li.open > a { background: var(--gm-glass-hover) !important; color: var(--gm-text) !important; }
-header .nav > li.active > a {
-  background: var(--gm-glass-active) !important;
+header .nav > li.open > a {
+  opacity: 1;
+  background: var(--gm-glass-hover) !important;
   color: var(--gm-text) !important;
-  box-shadow: inset 0 1px 0 var(--gm-specular-top);
+}
+header .nav > li.active > a {
+  opacity: 1 !important;
+  background: var(--gm-pill-active-bg) !important;
+  color: var(--gm-pill-active-text) !important;
+  font-weight: 600;
+  box-shadow: var(--gm-pill-active-shadow) !important;
 }
 
 /* Hover Floating Glass Dropdown */
 header .nav > li > .dropdown-menu {
   position: absolute !important;
-  top: calc(100% + 6px) !important;
+  top: calc(100% + 7px) !important;
   left: 0 !important;
   z-index: 1050 !important;
-  min-width: 156px !important;
+  min-width: 154px !important;
   padding: 4px !important;
   margin: 0 !important;
   background: var(--gm-glass-strong) !important;
   backdrop-filter: var(--gm-blur-strong);
   -webkit-backdrop-filter: var(--gm-blur-strong);
   border: 1px solid var(--gm-glass-border) !important;
-  border-radius: 16px !important;
+  border-radius: 18px !important;
   box-shadow: var(--gm-shadow-float) !important;
   display: block !important;
   opacity: 0;
@@ -230,23 +276,24 @@ header .dropdown-menu li > a {
   display: block;
   color: var(--gm-text) !important;
   font-size: 12.5px !important;
-  padding: 6px 10px !important;
-  border-radius: 10px !important;
+  padding: 6px 11px !important;
+  border-radius: 9999px !important;
   text-shadow: none !important;
   white-space: nowrap;
-  transition: background-color 0.13s ease;
+  transition: background-color 0.13s ease, color 0.13s ease;
 }
 header .dropdown-menu li > a:hover,
 header .dropdown-menu li.active > a {
-  background: var(--gm-glass-active) !important;
-  color: var(--gm-text) !important;
+  background: var(--gm-pill-active-bg) !important;
+  color: var(--gm-pill-active-text) !important;
+  box-shadow: var(--gm-pill-active-shadow);
 }
 
 /* Indicators & Compact Mode Pill */
 #indicators { margin-left: auto; display: flex; align-items: center; gap: 5px; }
 #indicators > span[data-indicator] {
   background: var(--gm-glass-subtle) !important;
-  color: var(--gm-text-secondary) !important;
+  color: var(--gm-text) !important;
   border: 1px solid var(--gm-glass-border) !important;
   border-radius: 9999px !important;
   padding: 2px 9px !important;
@@ -260,25 +307,25 @@ header .dropdown-menu li.active > a {
   padding: 0 9px;
   border-radius: 9999px;
   border: 1px solid var(--gm-glass-border);
-  background: var(--gm-glass-subtle);
-  color: var(--gm-text);
+  background: var(--gm-pill-active-bg);
+  color: var(--gm-pill-active-text);
+  box-shadow: var(--gm-pill-active-shadow);
   font-family: var(--gm-font);
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
 }
-.gm-mode-btn:hover { background: var(--gm-glass-hover); }
 .gm-mode-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
-/* Compact Container, Segmented Tabs & Cards */
+/* Segmented Tabs — Exact Match to Screenshot Pill Control */
 #maincontent.container { max-width: 1180px; margin: 0 auto; padding: 6px 14px 32px !important; }
 .tabs, .cbi-tabmenu {
   display: inline-flex !important;
   flex-wrap: wrap;
   gap: 3px;
   border-bottom: none !important;
-  background: var(--gm-glass) !important;
+  background: var(--gm-pill-track) !important;
   backdrop-filter: var(--gm-blur);
   -webkit-backdrop-filter: var(--gm-blur);
   border: 1px solid var(--gm-glass-border) !important;
@@ -290,18 +337,24 @@ header .dropdown-menu li.active > a {
 .tabs > li, .cbi-tabmenu > li { background: transparent !important; border: none !important; border-radius: 9999px !important; margin: 0 !important; }
 .tabs > li > a, .cbi-tabmenu > li > a {
   display: block;
-  padding: 4px 12px !important;
+  padding: 4px 13px !important;
   font-size: 12.5px !important;
-  color: var(--gm-text-secondary) !important;
+  color: var(--gm-text) !important;
+  opacity: 0.86;
   border: none !important;
   background: transparent !important;
 }
 .tabs > li.active, .cbi-tabmenu > li.cbi-tab {
-  background: var(--gm-glass-active) !important;
-  box-shadow: inset 0 1px 0 var(--gm-specular-top);
+  background: var(--gm-pill-active-bg) !important;
+  box-shadow: var(--gm-pill-active-shadow) !important;
 }
-.tabs > li.active > a, .cbi-tabmenu > li.cbi-tab > a { color: var(--gm-text) !important; font-weight: 600; }
+.tabs > li.active > a, .cbi-tabmenu > li.cbi-tab > a {
+  color: var(--gm-pill-active-text) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
 
+/* Liquid Glass Cards & Compact Controls */
 .cbi-section {
   background: var(--gm-glass) !important;
   backdrop-filter: var(--gm-blur);
@@ -314,7 +367,6 @@ header .dropdown-menu li.active > a {
 }
 .cbi-section-node { background: transparent !important; border: none !important; padding: 0 !important; }
 
-/* Compact Tables, Progress Bars & Controls */
 .table {
   border-collapse: separate !important;
   border-spacing: 0 !important;
@@ -347,9 +399,11 @@ header .dropdown-menu li.active > a {
   cursor: pointer;
 }
 .btn.primary, .cbi-button-apply, .cbi-button-save, .cbi-button-positive {
-  background: var(--gm-primary) !important;
-  border-color: rgba(255, 255, 255, 0.25) !important;
-  color: var(--gm-on-primary) !important;
+  background: var(--gm-pill-active-bg) !important;
+  border-color: var(--gm-glass-border) !important;
+  color: var(--gm-pill-active-text) !important;
+  box-shadow: var(--gm-pill-active-shadow) !important;
+  font-weight: 600 !important;
 }
 .btn.danger, .cbi-button-negative, .cbi-button-remove, .cbi-button-reset {
   background: var(--gm-danger-bg) !important;
@@ -375,17 +429,17 @@ input:focus, textarea:focus, select:focus {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
-  padding: 8px 12px !important;
+  padding: 7px 10px !important;
   margin-top: 10px;
-  background: var(--gm-glass) !important;
+  background: var(--gm-pill-track) !important;
   backdrop-filter: var(--gm-blur);
   border: 1px solid var(--gm-glass-border) !important;
   border-radius: 9999px !important;
   box-shadow: var(--gm-shadow-glass);
 }
 .ifacebox { background: var(--gm-glass-subtle) !important; border: 1px solid var(--gm-glass-border) !important; border-radius: 14px !important; overflow: hidden; }
-.ifacebox .ifacebox-head { background: var(--gm-glass-active) !important; color: var(--gm-text) !important; padding: 5px 10px !important; font-size: 12.5px; font-weight: 600; text-shadow: none !important; }
-#modal_overlay { background: rgba(0, 0, 0, 0.52) !important; backdrop-filter: blur(10px); }
+.ifacebox .ifacebox-head { background: var(--gm-pill-track) !important; color: var(--gm-text) !important; padding: 5px 10px !important; font-size: 12.5px; font-weight: 600; text-shadow: none !important; }
+#modal_overlay { background: rgba(7, 11, 26, 0.52) !important; backdrop-filter: blur(10px); }
 #modal_overlay > .modal { background: var(--gm-glass-strong) !important; backdrop-filter: var(--gm-blur-strong); border: 1px solid var(--gm-glass-border) !important; border-radius: 22px !important; box-shadow: var(--gm-shadow-float) !important; padding: 18px !important; }
 footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; color: var(--gm-text-muted) !important; font-size: 12px; border-top: none !important; text-align: center; }
 
