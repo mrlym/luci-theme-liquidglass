@@ -1,0 +1,9 @@
+		{% if (!blank_page): %}
+		</div>
+		<footer>
+			<span>Powered by OpenWrt &amp; LuCI · Gemini Liquid Glass</span>
+		</footer>
+		<script>L.require('menu-bootstrap')</script>
+		{% endif %}
+	</body>
+</html>
