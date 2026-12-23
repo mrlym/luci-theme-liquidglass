@@ -69,7 +69,7 @@
 /* ==========================================================================
    Dark Mode — Midnight Blue to Royal Blue Gradient
    ========================================================================== */
-:root[data-darkmode="true"] {
+:root[data-lg-dark="true"] {
   color-scheme: dark;
   --lg-bg: #020308;
   --lg-bg-gradient: linear-gradient(155deg, #020308 0%, #060b1c 36%, #0f1d48 72%, #1d3580 100%);
@@ -129,11 +129,11 @@
 :root[data-lg-section="network"]  { --lg-glow-1: rgba(124, 148, 255, 0.48); --lg-glow-2: rgba(166, 192, 255, 0.28); }
 :root[data-lg-section="vpn"]      { --lg-glow-1: rgba(192, 148, 255, 0.46); --lg-glow-2: rgba(232, 188, 255, 0.26); }
 
-:root[data-darkmode="true"][data-lg-section="status"]   { --lg-glow-1: rgba(37, 65, 168, 0.46); --lg-glow-2: rgba(59, 99, 216, 0.24); }
-:root[data-darkmode="true"][data-lg-section="system"]   { --lg-glow-1: rgba(45, 76, 192, 0.46); --lg-glow-2: rgba(72, 114, 228, 0.24); }
-:root[data-darkmode="true"][data-lg-section="services"] { --lg-glow-1: rgba(32, 86, 196, 0.44); --lg-glow-2: rgba(56, 128, 224, 0.22); }
-:root[data-darkmode="true"][data-lg-section="network"]  { --lg-glow-1: rgba(38, 72, 184, 0.46); --lg-glow-2: rgba(62, 108, 222, 0.24); }
-:root[data-darkmode="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(52, 82, 204, 0.46); --lg-glow-2: rgba(88, 124, 232, 0.22); }
+:root[data-lg-dark="true"][data-lg-section="status"]   { --lg-glow-1: rgba(37, 65, 168, 0.46); --lg-glow-2: rgba(59, 99, 216, 0.24); }
+:root[data-lg-dark="true"][data-lg-section="system"]   { --lg-glow-1: rgba(45, 76, 192, 0.46); --lg-glow-2: rgba(72, 114, 228, 0.24); }
+:root[data-lg-dark="true"][data-lg-section="services"] { --lg-glow-1: rgba(32, 86, 196, 0.44); --lg-glow-2: rgba(56, 128, 224, 0.22); }
+:root[data-lg-dark="true"][data-lg-section="network"]  { --lg-glow-1: rgba(38, 72, 184, 0.46); --lg-glow-2: rgba(62, 108, 222, 0.24); }
+:root[data-lg-dark="true"][data-lg-section="vpn"]      { --lg-glow-1: rgba(52, 82, 204, 0.46); --lg-glow-2: rgba(88, 124, 232, 0.22); }
 
 /* Base & Fixed Gradient Backdrop */
 html, body {
@@ -626,7 +626,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 16px 20px !important; 
   --lg-menu-track-bg: rgba(255, 255, 255, 0.44);
   --lg-menu-track-border: rgba(255, 255, 255, 0.84);
 }
-:root[data-darkmode="true"] {
+:root[data-lg-dark="true"] {
   --lg-btn-glass-bg: rgba(28, 42, 92, 0.42);
   --lg-btn-glass-bg-hover: rgba(42, 60, 122, 0.58);
   --lg-btn-glass-border: rgba(186, 206, 255, 0.24);
@@ -737,3 +737,9 @@ header .dropdown-menu li > a {
   transition: background-color 0.24s cubic-bezier(0.34, 1.4, 0.64, 1), color 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.24s ease;
 }
 
+/* 4. Align desktop header with #maincontent.container & remove topmenu outer capsule */
+@media (min-width: 769px) {
+  header { width: 100% !important; max-width: 1180px !important; margin: 0 auto !important; padding-left: 14px !important; padding-right: 14px !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; box-sizing: border-box !important; }
+  header .brand { margin-left: 0 !important; padding-left: 0 !important; }
+}
+#topmenu, header .nav { background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 0 !important; }
