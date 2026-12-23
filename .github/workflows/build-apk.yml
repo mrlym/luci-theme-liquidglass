@@ -39,31 +39,31 @@ jobs:
           mkdir -p sdk
           tar -xf sdk.tar -C sdk --strip-components=1
 
-      - name: Prepare feeds and compile luci-theme-gemini APK
+      - name: Prepare feeds and compile luci-theme-liquidglass APK
         run: |
           cd sdk
           ./scripts/feeds update base luci
           ./scripts/feeds install -a -p base
           ./scripts/feeds install luci-base luci-theme-bootstrap
-          mkdir -p package/luci-theme-gemini
+          mkdir -p package/luci-theme-liquidglass
           cp -r "${GITHUB_WORKSPACE}/Makefile" \
                 "${GITHUB_WORKSPACE}/htdocs" \
                 "${GITHUB_WORKSPACE}/ucode" \
                 "${GITHUB_WORKSPACE}/root" \
-                package/luci-theme-gemini/
+                package/luci-theme-liquidglass/
           make defconfig
-          make package/luci-theme-gemini/compile V=s
+          make package/luci-theme-liquidglass/compile V=s
 
       - name: Collect APK artifacts
         run: |
           mkdir -p dist
-          find sdk/bin/packages -name 'luci-theme-gemini*.apk' -exec cp -v {} dist/ \;
+          find sdk/bin/packages -name 'luci-theme-liquidglass*.apk' -exec cp -v {} dist/ \;
           ls -la dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: luci-theme-gemini-openwrt-25.12-apk
+          name: luci-theme-liquidglass-openwrt-25.12-apk
           path: dist/*.apk
 
       - name: Publish Release (on tag push)
