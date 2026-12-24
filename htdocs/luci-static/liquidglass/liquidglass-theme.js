@@ -64,7 +64,7 @@
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
   };
   var LABELS = { auto: "自动", light: "浅色", dark: "深色" };
-  var SPARK_SVG = '<svg class="lg-spark-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 48.2 22.8 A 20.5 20.5 0 1 1 15.8 22.8" stroke="#2541A8" stroke-width="6.5" stroke-linecap="butt"/><path d="M 13.8 16.0 A 26.8 26.8 0 0 1 50.2 16.0" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt"/><path d="M 19.2 21.8 A 18.8 18.8 0 0 1 44.8 21.8" stroke="currentColor" stroke-width="5.0" stroke-linecap="butt"/><path d="M 24.8 27.6 A 11.0 11.0 0 0 1 39.2 27.6" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><circle cx="32" cy="35.5" r="4.2" fill="currentColor"/></svg>';
+  var SPARK_SVG = '<svg class="lg-spark-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 48.2 22.8 A 20.5 20.5 0 1 1 15.8 22.8" stroke="#007AFF" stroke-width="6.5" stroke-linecap="butt"/><path d="M 13.8 16.0 A 26.8 26.8 0 0 1 50.2 16.0" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt"/><path d="M 19.2 21.8 A 18.8 18.8 0 0 1 44.8 21.8" stroke="currentColor" stroke-width="5.0" stroke-linecap="butt"/><path d="M 24.8 27.6 A 11.0 11.0 0 0 1 39.2 27.6" stroke="currentColor" stroke-width="4.8" stroke-linecap="butt"/><circle cx="32" cy="35.5" r="4.2" fill="currentColor"/></svg>';
   var modeBtn = null;
 
   function updateButton(mode, isDark) {
